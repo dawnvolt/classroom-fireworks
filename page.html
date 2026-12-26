@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06091d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; worker-src blob:; media-src blob:; connect-src blob: data:">
+<meta name="classroom" content="">
+<title>元旦班会烟花秀</title>
+<style>@@css@@</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="palm" viewBox="0 0 24 24"><path d="M6.2 12V5.7a1.65 1.65 0 0 1 3.3 0V12 3.6a1.65 1.65 0 0 1 3.3 0V12 4.6a1.65 1.65 0 0 1 3.3 0v8-5.5a1.65 1.65 0 0 1 3.3 0v7.3c0 4.5-2.4 7.6-7 7.6-3.3 0-5-1.3-6.6-3.9l-3.4-6c-.9-1.9 1.1-3.2 2.5-1.6l1.3 1.5Z"/></symbol>
+ <symbol id="watch" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.1"/><path d="M10 2h4m-2 0v3m6.1 2.4 1.8-1.8M12 9v4.5l3 1.8"/></symbol>
+ <symbol id="fire" viewBox="0 0 24 24"><path d="M12 2v5m0 8v6M2 11h5m10 0h5M5 4l3.5 3.5m7 7L19 18M5 18l3.5-3.5m7-7L19 4"/><path d="M8 1.7v.1m8 0v.1M2.5 7v.1M2.5 15v.1M21.5 7v.1m0 7.9v.1M8 20.3v.1m8 0v.1" stroke-width="2.3"/></symbol>
+ <symbol id="off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 1 5 5m0-5-5 5"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4.5 4.5 0 0 1 0 6m2.7-9a8.4 8.4 0 0 1 0 12"/></symbol>
+ <symbol id="camera" viewBox="0 0 24 24"><path d="M4 6.8h3L9 4h6l2 2.8h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+ <symbol id="small" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+ <symbol id="edit" viewBox="0 0 24 24"><path d="m4 15-1 5 5-1L21 6l-4-4L4 15Zm10-10 4 4m-5 11h8"/></symbol>
+ <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9 9.25a3 3 0 1 1 4.4 2.9c-1 .6-1.4 1.1-1.4 2.1m0 3v.1"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+</svg>
+<main id="scene" aria-label="元旦班会烟花夜景，按住蓄力，松开燃放">
+ <canvas id="night"></canvas><canvas id="lights"></canvas><canvas id="letter"></canvas><canvas id="cursor"></canvas>
+</main>
+<div id="ui">
+ <header>
+  <div class="toolbar">
+   <button class="round" id="speaker" aria-label="开启音效" title="开启音效 (M)" aria-pressed="false"><svg><use href="#off"/></svg></button>
+   <button class="round" id="save" aria-label="保存画面" title="保存画面 (S)"><svg><use href="#camera"/></svg></button>
+   <button class="round" id="expand" aria-label="进入全屏" title="进入全屏 (F)"><svg><use href="#full"/></svg></button>
+  </div>
+ </header>
+ <footer>
+  <button id="auto" class="plain" aria-pressed="true" title="切换自动燃放 (A)"><svg><use href="#fire"/></svg><span>自动燃放</span><i></i></button>
+  <div class="center">
+   <div id="hint"><svg><use href="#mouse"/></svg><span>按住蓄力，松开绽放</span></div>
+   <nav aria-label="班会控制" class="glass">
+    <button id="wish"><svg><use href="#edit"/></svg>班级设置</button>
+    <button id="count" class="gold" aria-pressed="false" title="开始倒数 (C)"><svg><use href="#watch"/></svg><span>开始倒数</span></button>
+    <button id="hand" aria-pressed="false"><svg><use href="#palm"/></svg><span>开启手势</span></button>
+    <button id="home" hidden><svg><use href="#small"/></svg>回到开场</button>
+   </nav>
+  </div>
+  <button class="plain" id="guide"><svg><use href="#help"/></svg>主持指南</button>
+ </footer>
+ <section id="feed" class="glass" hidden>
+   <div class="window"><video muted playsinline></video><canvas id="bones" width="320" height="240"></canvas></div>
+   <button id="closeFeed" aria-label="关闭摄像头"><svg><use href="#cross"/></svg></button>
+   <div id="readout">正在加载手势…</div>
+ </section>
+</div>
+<button id="restore" class="round" hidden aria-label="恢复界面"><svg><use href="#small"/></svg></button>
+<dialog id="info" class="glass">
+ <h2>主持指南<button aria-label="关闭" class="x"><svg><use href="#cross"/></svg></button></h2>
+ <h3>全班一起点亮新年</h3>
+ <p>先在「班级设置」写好班名和祝福。准备好后按 F 全屏，按 M 开启音效。大屏没有摄像头也能完整演出。</p>
+ <blockquote>把你最想实现的愿望握在手心里。我们一起倒数，数完就张开手，把愿望送上天空！</blockquote>
+ <p>按 C 启动 3 秒倒数。压轴时班名和祝福会化作烟花，停留在空中。可以举起心愿卡拍合影。移动鼠标或轻触屏幕可唤回按钮。</p>
+ <h3>自由体验 · 每次一位同学</h3>
+ <dl><dt>移动手掌</dt><dd>移动光标，选择烟花绽放的位置。</dd>
+ <dt>握拳 → 张手</dt><dd>握拳蓄力，张开手发射。蓄满一圈会引发连环烟花。</dd>
+ <dt>比 OK</dt><dd>拇指与食指相捏，伸直其余三指，点亮爱心。</dd></dl>
+ <p>手势适合开场前轮流体验，一只手完整入镜即可。识别在本机完成，画面不会上传。开始倒数或试放压轴时会自动关闭摄像头。</p>
+ <h3>鼠标 · 触屏 · 快捷键</h3>
+ <dl><dt>点击或按住</dt><dd>点击夜空燃放，长按拖动瞄准，松开绽放。</dd>
+ <dt>空格键</dt><dd>按住蓄力，松开发射</dd>
+ <dt>1 2 3 4 5</dt><dd>菊花、变色牡丹、锦冠、棕榈、十字分裂</dd>
+ <dt>6 7 8 9 0</dt><dd>千轮、游鱼、星环、金柳、爱心</dd>
+ <dt>C / A</dt><dd>开始、停止或重播 / 自动燃放</dd>
+ <dt>F / H</dt><dd>全屏 / 隐藏或恢复界面</dd>
+ <dt>M / S</dt><dd>音效 / 保存画面</dd></dl>
+ <button id="hide" class="secondary">隐藏界面，沉浸观赏</button>
+</dialog>
+<dialog id="writing" class="glass">
+ <h2>班级设置<button class="x" aria-label="关闭"><svg><use href="#cross"/></svg></button></h2>
+ <form id="greeting">
+  <div class="pair">
+   <div><label for="classname">班级名称 <small id="nameLength"></small></label><input id="classname" required maxlength="18" placeholder="一年三班" autocomplete="off"></div>
+   <div><label for="year">新年年份</label><input inputmode="numeric" id="year" required pattern="[0-9]{4}" maxlength="4" title="请输入四位数字" autocomplete="off"></div>
+  </div>
+  <label for="message">烟花祝福 <small id="length"></small></label>
+  <input id="message" type="text" required maxlength="36" placeholder="愿你们闪闪发光！" autocomplete="off">
+  <p id="advice">班名和祝福会在压轴时依次绽放，短句更适合远处观看。</p>
+  <canvas id="demo" aria-label="压轴排版预览"></canvas>
+  <div class="row"><button type="button" id="preview" class="secondary">试放压轴</button><button class="gold" type="submit">保存设置</button></div>
+  <div class="extras"><button type="button" id="reset">恢复默认</button><button type="button" id="export" title="下载一个已写好班级祝福的单文件，带到教室直接打开">另存为班级专属 HTML ↓</button></div>
+ </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>@@city@@</script>
+<script>@@tracking@@</script>
+<script>@@main@@</script>
+
+</body></html>

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.txt -text
+tracking.js linguist-vendored
+recordings.json linguist-generated
+元旦班会烟花秀.html linguist-generated
